@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan a visit | Church180° | St. Petersburg, FL</title>
+<meta name="description" content="Church180° is a non-denominational church in Pinellas County. Sunday 10 AM and Wednesday 7 PM at 5000 42nd Ave N, St. Petersburg. Call (727) 415-7023.">
+<meta name="theme-color" content="#cca242">
+<meta property="og:site_name" content="Church180°">
+<meta property="og:title" content="Plan a visit to Church180°">
+<meta property="og:description" content="Real change through Christ. Sunday 10 AM and Wednesday 7 PM at 5000 42nd Ave N, St. Petersburg, FL 33709.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/1f6c7bfb-2339-46aa-bf8c-57d25bb4a3cb/12E1D792-B5F9-421C-8157-B94ED3E8FBB6.jpeg?format=1500w">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, sunny, family. A Florida Sunday morning, not a cathedral at night.
+   IDEA: the church's own photo album: real people, real color, lots of light.
+   PICTURE: full-bleed color photo of the church family by the water, faces first.
+   COLOUR: white ground, brand gold #CCA242 leads, Gulf teal supports, coral for small joys.
+   TYPE: Outfit (friendly sans) + Dancing Script for the brand's script word only. */
+:root{--bg:#fff;--ink:#22303a;--soft:#5b6b75;--gold:#cca242;--gold-d:#a37c1f;--gold-l:#fbf3df;--gulf:#1e6f86;--gulf-l:#e6f4f6;--coral:#ef8354;--r:22px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0}
+.script{font-family:"Dancing Script",cursive;font-weight:700;color:var(--gold);font-size:1.15em}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.kicker{color:var(--gold-d);font-weight:600;font-size:17px;margin-bottom:10px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin-top:16px}
+.btn{font-family:inherit;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 10px 24px -10px rgba(163,124,31,.8)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #d9dee2}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #eef0f2}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,18px);max-width:none}
+nav img{height:52px;width:auto}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--gold-d)}
+nav .btn{min-height:44px;padding:0 20px}
+/* hero */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center;padding:56px max(5vw,18px) 130px;color:#fff;overflow:hidden}
+.hero form{position:relative;z-index:2;color:var(--ink);padding:26px;gap:12px}
+.hero form h3{font-size:24px}.hero form p{margin:0;opacity:1;max-width:none}.hero form .sub{color:var(--soft);font-size:15px;margin-top:-6px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:drift 18s ease-out both}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,42,56,.42) 0%,rgba(14,42,56,.12) 50%,rgba(14,42,56,0) 75%)}
+.hero .copy{position:relative;z-index:2;max-width:660px;text-shadow:0 2px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)}
+.hero .hello{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:6px 16px;border-radius:999px;font-weight:500;margin-bottom:18px}
+.hero h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.02em}
+.hero h1 .script{font-size:1.18em;color:#ffd46b}
+.hero p{font-size:clamp(18px,2vw,21px);margin:18px 0 28px;max-width:56ch;opacity:.95}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn,.hero .hello{text-shadow:none}
+.hero .who{display:flex;gap:14px;align-items:center}
+.hero .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:62% 20%;flex:none}
+.hero .who h3{font-size:22px;line-height:1.2}.hero .who .script{font-size:30px;color:var(--gold-d)}
+.hero .who small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+label i{font-style:normal;font-weight:400;color:var(--soft)}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* times card */
+.times{position:relative;z-index:2;margin:-76px auto 0;max-width:1100px;background:#fff;border-radius:28px;box-shadow:0 24px 60px -24px rgba(30,60,80,.35);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px}
+.times div{padding:22px 26px;display:flex;gap:16px;align-items:center}
+.times div+div{border-left:1px solid #eef0f2}
+.times b{display:block;font-size:19px}
+.times span{color:var(--soft);font-size:15px}
+.ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.ic svg{width:26px;height:26px}
+.g{background:var(--gold-l);color:var(--gold-d)}.t{background:var(--gulf-l);color:var(--gulf)}.c{background:#fdebe2;color:var(--coral)}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.stack{position:relative;height:460px}
+.stack img{position:absolute;border-radius:var(--r);object-fit:cover;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);border:6px solid #fff}
+.stack .a{width:68%;height:72%;left:0;top:0;transform:rotate(-2deg)}
+.stack .b{width:56%;height:58%;right:0;bottom:0;transform:rotate(3deg)}
+.badge{position:absolute;left:3%;bottom:7%;background:var(--coral);color:#fff;font-weight:700;padding:12px 18px;border-radius:18px;transform:rotate(-4deg);box-shadow:0 12px 24px -12px rgba(239,131,84,.9)}
+.quote{margin-top:26px;padding:20px 24px;border-radius:18px;background:var(--gold-l);font-size:18px}
+.quote small{display:block;color:var(--gold-d);font-weight:600;margin-top:6px;font-size:15px}
+/* expect */
+.expect{background:linear-gradient(180deg,var(--gulf-l),#fff)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 10px 30px -18px rgba(30,60,80,.4)}
+.card .ic{margin-bottom:16px}
+.card p{color:var(--soft);font-size:16px;margin-top:8px}
+/* kids */
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.kids .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/3}
+.kids .ph img{width:100%;height:100%;object-fit:cover}
+.ages{display:grid;gap:12px;margin-top:24px}
+.age{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #eef0f2}
+.age b{min-width:7.5em}
+.dot{width:14px;height:14px;border-radius:50%}
+/* family mosaic */
+.family{background:var(--gold-l)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:14px;margin-top:36px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.mosaic .w{grid-column:span 2;grid-row:span 2}
+/* pastors */
+.pastors{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.pastors .ph img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pastors p{color:var(--soft);margin-top:14px}
+/* beliefs */
+.beliefs{background:var(--gulf);color:#fff}
+.beliefs .kicker{color:#ffd46b}
+.bl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.bl div{background:rgba(255,255,255,.1);border-radius:var(--r);padding:24px}
+.bl p{opacity:.9;font-size:16px;margin-top:8px}
+.beliefs a{color:#ffd46b}
+/* watch */
+.watch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.vid{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 24px 50px -26px rgba(0,0,0,.5)}
+.vid img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.35)}
+.msgs{list-style:none;padding:0;margin:22px 0 0}
+.msgs li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eef0f2}
+.msgs span{color:var(--soft);white-space:nowrap;font-size:15px}
+/* plan */
+.plan{background:linear-gradient(135deg,#fff6e3 0%,#fde7d6 100%)}
+.planbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+form{background:#fff;border-radius:28px;padding:30px;box-shadow:0 24px 60px -30px rgba(120,80,20,.45);display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{font:16px Outfit,sans-serif;min-height:48px;border-radius:14px;border:1.5px solid #dde2e6;padding:0 14px;background:#fff;color:var(--ink)}
+textarea{font:16px/1.5 Outfit,sans-serif;min-height:84px;border-radius:14px;border:1.5px solid #dde2e6;padding:10px 14px;background:#fff;color:var(--ink);resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd46b;border-color:var(--gold)}
+label .opt{font-weight:400;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;background:var(--gulf-l);color:var(--gulf);padding:14px 18px;border-radius:14px;font-weight:600}
+.perks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.perks li{display:flex;gap:14px;align-items:center;font-size:18px}
+.perks .ic{width:44px;height:44px;border-radius:14px}
+footer{background:#1b2a33;color:#d6dde1;padding:48px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
+footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px 10px}
+.note{font-size:13px;color:#8a99a3;text-align:center;padding:10px;background:#141f26}
+.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.18) saturate(1.12)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.step{display:flex;gap:18px;align-items:center;background:#fff;border-radius:var(--r);padding:22px;text-decoration:none;box-shadow:0 10px 30px -18px rgba(30,60,80,.45);transition:transform .2s}
+.step:hover{transform:translateY(-3px)}
+.step .ic{width:68px;height:68px;border-radius:50%;color:#fff}.step .ic svg{width:32px;height:32px}
+.step p{color:var(--soft);font-size:16px;margin-top:4px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.place{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none}
+.place img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.place:hover img{transform:scale(1.05)}
+.place div{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(0deg,rgba(14,42,56,.85),rgba(14,42,56,0))}
+.place p{font-size:15px;opacity:.92;margin-top:4px}
+.msghead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.row-msgs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 12px;scrollbar-width:none}
+.row-msgs::-webkit-scrollbar{display:none}
+.msg{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 14px 30px -20px rgba(0,0,0,.5);display:flex;flex-direction:column}
+.msg .th{position:relative;aspect-ratio:16/9;background:#1b2a33}
+.msg .th img{width:100%;height:100%;object-fit:cover}
+.msg .th span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:8px}
+.msg b{display:block;padding:14px 18px 2px;font-size:18px}
+.msg small{display:block;padding:0 18px 16px;color:var(--soft);font-size:15px}
+.watchband{background:linear-gradient(180deg,#fff,var(--gulf-l))}
+.xmas-wrap{padding-bottom:0}
+.xmas{display:flex;gap:clamp(20px,3vw,36px);align-items:center;background:linear-gradient(135deg,#fff6e3,#fde7d6);border-radius:28px;padding:clamp(26px,4vw,48px)}
+.xmas .lead{color:var(--ink);opacity:.85}
+.xmas .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.flame{flex:none;width:92px;height:92px;border-radius:50%;background:#fff;color:var(--gold-d);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(204,162,66,.18),0 0 40px rgba(255,190,80,.6)}
+.flame svg{width:44px;height:44px}
+@media(max-width:640px){.xmas{flex-direction:column;align-items:flex-start}.flame{width:72px;height:72px}}
+@media(max-width:980px){.steps{grid-template-columns:1fr}.places{grid-template-columns:1fr 1fr}.cards,.bl{grid-template-columns:1fr 1fr}.mosaic{grid-template-columns:1fr 1fr}nav ul{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px;background:linear-gradient(180deg,#1e6f86 0%,#2a7d8f 55%,#f3e4c4 100%)}.hero>video,.hero>img{height:min(100%,112vw);bottom:auto;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}}
+@media(max-width:760px){.intro,.kids,.pastors,.watch,.planbox{grid-template-columns:1fr}.times{grid-template-columns:1fr;margin-top:-60px}.times div+div{border-left:0;border-top:1px solid #eef0f2}.stack{height:360px}.hero{padding-bottom:100px}}
+@media(max-width:520px){.places{grid-template-columns:1fr}.place{aspect-ratio:16/10}.cards,.bl{grid-template-columns:1fr}.mosaic{grid-auto-rows:150px}.two{grid-template-columns:1fr}nav img{height:42px}}
+@media(prefers-reduced-motion:reduce){.hero>img{animation:none}.hero>video{display:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol>
+<symbol id="i-kid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="6" r="3"/><path d="M6 21l2-8h8l2 8M8 13l-3-3M16 13l3-3"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-pray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M12 3c-1.5 2-4 4.5-4 8l-3 3v4h4l3-3M12 3c1.5 2 4 4.5 4 8l3 3v4h-4l-3-3"/></symbol>
+<symbol id="i-group" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.8 6 5.5"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 2.5 3.2 2.5 4.6A2.5 2.5 0 0 1 12 9a2.5 2.5 0 0 1-2.5-2.4C9.5 5.2 10.5 4 12 2z"/><rect x="8" y="11" width="8" height="11" rx="1.5"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6M12 17v4M10 19h4"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/cfcbbe82-1688-47dd-9141-d5011394a915/Illustration102.png?format=1000w" alt="Church180° Real change through Christ">
+  <ul><li><a href="#expect">What to expect</a></li><li><a href="#kids">Kids</a></li><li><a href="#pastors">Pastors</a></li><li><a href="#watch">Watch</a></li></ul>
+  <a class="btn btn-gold" href="#top">Say hello</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <img data-i="1f6c7bfb-2339-46aa-bf8c-57d25bb4a3cb/12E1D792-B5F9-421C-8157-B94ED3E8FBB6.jpeg" data-w="1500" alt="Church180 members together by the lake">
+  <video id="bgv" muted playsinline autoplay aria-hidden="true"></video>
+  <div class="copy">
+    <span class="hello">Non-denominational, Spirit-filled Christian church · St. Petersburg</span>
+    <h1>Real change through <span class="script">Christ</span></h1>
+    <p>A church family where you can get refreshed, equipped and strengthened by God’s love, God’s Word and His Spirit. Come as you are. We’ve saved you a seat.</p>
+    <div class="row"><a class="btn btn-white" href="https://www.youtube.com/channel/UCHwKNIV3OUMbszbzuDvOnpA/videos" target="_blank" rel="noopener">Watch a message</a><a class="btn btn-white" href="#expect" style="background:rgba(255,255,255,.18);color:#fff">What to expect</a></div>
+  </div>
+  <form id="f" aria-label="Get to know us">
+    <div class="who"><img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/a1d59c3c-d582-4718-93be-a7c08b51b8e6/IMG_3853.jpeg?format=1000w" alt="Pastor Jordana"><h3>Hi, I’m <span class="script">Jordana</span><small>Pastor at Church180</small></h3></div>
+    <p class="sub">You matter to us. Everyone’s journey is different, and I’d love to hear yours. Leave your number for a short, warm call. We can talk about faith, family or simply what Sundays look like here.</p>
+    <div class="two"><label>First name<input required id="fn" autocomplete="given-name"></label><label>Phone<input type="tel" required id="ph" autocomplete="tel"></label></div>
+    <label><span>Email <i>(optional)</i></span><input type="email" id="em" autocomplete="email"></label>
+    <label><span>Anything you’d like to share or ask? <i>(optional)</i></span><textarea id="about" rows="3"></textarea></label>
+    <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn btn-gold" type="submit" style="justify-content:center">Let’s chat</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</header>
+
+<section class="times">
+  <div><span class="ic g"><svg><use href="#i-clock"/></svg></span><p><b>Sundays at 10 AM</b><span>Wednesdays at 7 PM, Bible study</span></p></div>
+  <div><span class="ic t"><svg><use href="#i-pin"/></svg></span><p><b>5000 42nd Ave N</b><span>St. Petersburg, FL 33709</span></p></div>
+  <div><span class="ic c"><svg><use href="#i-hand"/></svg></span><p><b>A family to belong to</b><span>Warm friendships with people who share your faith</span></p></div>
+</section>
+
+<section class="band xmas-wrap"><div class="wrap xmas">
+  <span class="flame" aria-hidden="true"><svg><use href="#i-candle"/></svg></span>
+  <div>
+    <p class="kicker">Christmas Eve · Thursday, December 24 · 4 to 5 PM</p>
+    <h2>Jesus Is the Light: <span class="script">Candlelight</span> Service</h2>
+    <p class="lead">Celebrate the birth of Jesus with your church family. Expect a warm, one-hour service with Christmas carols, a short message about the hope Jesus brings, and a candlelight moment together. It’s a lovely time for the whole family, so bring the kids, and invite your friends and neighbors too. Come as you are.</p>
+    <p class="row"><a class="btn btn-gold" href="https://www.flchurch180.com/events/jesus-is-the-light-candle-light-service" target="_blank" rel="noopener">Add to calendar</a><a class="btn btn-line" href="#top">Have a question? Say hello</a></p>
+  </div>
+</div></section>
+
+<section class="band center"><div class="wrap">
+  <p class="kicker">Find your next step</p>
+  <h2>Wherever you are, we’re here for you</h2>
+  <p class="lead">Whether you’re visiting for the first time or looking for your place in the family, start here.</p>
+  <div class="steps" style="text-align:left">
+    <a class="step" href="#top"><span class="ic" style="background:var(--gold)"><svg><use href="#i-new"/></svg></span><span><h3>New here?</h3><p>Say hello and Pastor Jordana will give you a friendly call.</p></span></a>
+    <a class="step" href="mailto:info@flchurch180.com?subject=Prayer%20request"><span class="ic" style="background:var(--coral)"><svg><use href="#i-pray"/></svg></span><span><h3>Ask for prayer</h3><p>We’d love to pray with you. Email us or call (727) 415-7023.</p></span></a>
+    <a class="step" href="https://www.flchurch180.com/connect"><span class="ic" style="background:var(--gulf)"><svg><use href="#i-group"/></svg></span><span><h3>Get connected</h3><p>Find a ministry, serve, or join an outreach.</p></span></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap intro">
+  <div>
+    <p class="kicker">Who we are</p>
+    <h2>A family that turns life around, together</h2>
+    <p class="lead">We are a non-denominational church in the heart of Pinellas County. We want to train and equip you and your family to live a victorious life through Christ, and we’re excited to worship with you.</p>
+    <div class="quote">“180 is a description of turn around. Your life is headed in one direction, then with Jesus you turn your life to His direction.”<small>Pastors Michael &amp; Jordana Marzano</small></div>
+  </div>
+  <div class="stack">
+    <img class="a" data-i="800b9196-336d-40d7-b308-a61a4e5790f2/E18DD5BF-9D71-4628-9908-B1B7DEDC69A1+%281%29.JPG" alt="Young adults gathered together for dinner">
+    <img class="b" data-i="1f6c7bfb-2339-46aa-bf8c-57d25bb4a3cb/12E1D792-B5F9-421C-8157-B94ED3E8FBB6.jpeg" alt="Church family smiling together by the lake">
+    <span class="badge">Come as you are</span>
+  </div>
+</div></section>
+
+<section class="band expect" id="expect"><div class="wrap">
+  <p class="kicker">Your first visit</p>
+  <h2>Come expecting, leave experiencing</h2>
+  <p class="lead">Coming to church for the first time is a big decision. Plan your visit and a host from our team will meet you, walk you in, and pre-check your kids, so all you have to do is show up.</p>
+  <div class="cards">
+    <div class="card"><span class="ic g"><svg><use href="#i-hand"/></svg></span><h3>A friendly host</h3><p>Someone will greet you at the door, show you around and answer any question.</p></div>
+    <div class="card"><span class="ic c"><svg><use href="#i-cup"/></svg></span><h3>Oasis Cafe</h3><p>Your whole family gets a free drink. The first sweet mocha is on us.</p></div>
+    <div class="card"><span class="ic t"><svg><use href="#i-kid"/></svg></span><h3>Kids ministry</h3><p>Arrive 10 to 15 minutes early and we’ll get your kids checked in.</p></div>
+    <div class="card"><span class="ic g"><svg><use href="#i-car"/></svg></span><h3>Easy parking</h3><p>Accessible parking on site. Everyone else, the lot just east across 50th St.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="kicker">Find your place</p>
+  <h2>There’s a place here for everyone</h2>
+  <div class="places">
+    <a class="place" href="https://www.flchurch180.com/180-kids"><img loading="lazy" data-i="9d54a659-a823-4c4e-8937-e4570d5e06ae/DSCN0375.webp" alt=""><div><h3>Kids</h3><p>Lil’ Kampers, Pre-KAMP and KAMP for ages 0 to 11.</p></div></a>
+    <a class="place" href="https://www.flchurch180.com/youthandyoungadults"><img loading="lazy" data-i="e496d707-2640-4e24-b258-ea2ae7a5aed9/IMG_2560.webp" alt=""><div><h3>Youth &amp; young adults</h3><p>Fun, fellowship and God’s Word for ages 12 and up.</p></div></a>
+    <a class="place" href="https://www.flchurch180.com/outreaches"><img loading="lazy" data-i="2ec63070-84ef-435b-affb-0ff7c5ad516b/363400795_10220498629050665_5707910315897888687_n.webp" alt="Smiling volunteers at a clean-up day"><div><h3>Outreach</h3><p>Helping neighbors in need and sharing God’s love.</p></div></a>
+    <a class="place" href="https://www.flchurch180.com/events"><img loading="lazy" data-i="93dec94d-1604-4ddf-a0b1-e634eb4a7c6d/DSCN0393.JPG" alt=""><div><h3>Events</h3><p>Dinners, celebrations and special services all year.</p></div></a>
+  </div>
+</div></section>
+
+<section class="band" id="kids" style="padding-top:0"><div class="wrap kids">
+  <div class="ph"><img loading="lazy" data-i="d80220c5-78bd-4a1c-bb1a-02dc417b112b/DSCN0102.webp" alt="Kids playing in the KAMP room"></div>
+  <div>
+    <p class="kicker">Kids at Church180</p>
+    <h2>Your kids will ask to come back</h2>
+    <p class="lead">Safe, fun rooms where kids learn about Jesus at their own level while you enjoy the service.</p>
+    <div class="ages">
+      <div class="age"><span class="dot" style="background:var(--coral)"></span><b>Lil’ Kampers</b>Nursery, ages 0 to 4</div>
+      <div class="age"><span class="dot" style="background:var(--gold)"></span><b>Pre-KAMP</b>Ages 4 to 6</div>
+      <div class="age"><span class="dot" style="background:var(--gulf)"></span><b>KAMP</b>Ages 7 to 11</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band watchband" id="watch"><div class="wrap">
+  <div class="msghead"><div><p class="kicker">Watch a message</p><h2>Get a feel before you come</h2><p class="lead">Recent Sunday messages from Church180. Watch live on YouTube every Sunday at 10 AM.</p></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Previous messages">‹</button><button type="button" id="next" aria-label="Next messages">›</button></div></div>
+  <div class="row-msgs" id="msgs">
+<a class="msg" href="https://www.youtube.com/watch?v=cgbjmcbDgfs" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/cgbjmcbDgfs/hqdefault.jpg" alt=""><span>44 min</span></span><b>Central Casting</b><small>Sunday message</small></a>
+<a class="msg" href="https://www.youtube.com/watch?v=7-LFDeu_R-0" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/7-LFDeu_R-0/hqdefault.jpg" alt=""><span>39 min</span></span><b>Let It Out #2</b><small>Sunday message</small></a>
+<a class="msg" href="https://www.youtube.com/watch?v=GjKNMmYt5go" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/GjKNMmYt5go/hqdefault.jpg" alt=""><span>54 min</span></span><b>Truth Lord</b><small>Sunday message</small></a>
+<a class="msg" href="https://www.youtube.com/watch?v=efkGFkFE-L0" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/efkGFkFE-L0/hqdefault.jpg" alt=""><span>45 min</span></span><b>Shake It Off</b><small>Sunday message</small></a>
+<a class="msg" href="https://www.youtube.com/watch?v=9u4B1rW0IVw" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/9u4B1rW0IVw/hqdefault.jpg" alt=""><span>43 min</span></span><b>Walk by Faith, Not by Sight</b><small>Sunday message</small></a>
+<a class="msg" href="https://www.youtube.com/watch?v=yPcY9IQEn0s" target="_blank" rel="noopener"><span class="th"><img loading="lazy" src="https://i.ytimg.com/vi/yPcY9IQEn0s/hqdefault.jpg" alt=""><span>46 min</span></span><b>Power of the Word</b><small>Sunday message</small></a>
+  </div>
+  <p style="margin-top:14px"><a class="btn btn-gold" href="https://www.youtube.com/channel/UCHwKNIV3OUMbszbzuDvOnpA/videos" target="_blank" rel="noopener">See all messages</a></p>
+</div></section>
+
+<section class="band family"><div class="wrap">
+  <p class="kicker">Our church family</p>
+  <h2>Connected in <span class="script">Christ</span></h2>
+  <p class="lead">From Sunday services to outreach and special events, these moments show how we live out our faith every day.</p>
+  <div class="mosaic">
+    <img class="w" data-i="93dec94d-1604-4ddf-a0b1-e634eb4a7c6d/DSCN0393.JPG" data-w="1000" alt="Christmas dinner together">
+    <img loading="lazy" data-i="800b9196-336d-40d7-b308-a61a4e5790f2/E18DD5BF-9D71-4628-9908-B1B7DEDC69A1+%281%29.JPG" alt="Young adults gathered together">
+    <img loading="lazy" data-i="6e521c08-cb06-4195-8a0a-d3fdf0b29d35/IMG_1743.jpeg" alt="Baby dedication">
+    <img loading="lazy" data-i="c96840fc-d6de-4832-b449-6d63ff8ca36e/DSCN0583.JPG" alt="A fun skit night">
+    <img loading="lazy" data-i="386195c1-d136-4072-8750-d91ad85f193e/Resized_Resized_Resized_20210227_072912.webp" alt="Volunteers at a food outreach">
+  </div>
+</div></section>
+
+<section class="band" id="pastors"><div class="wrap pastors">
+  <div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/a1d59c3c-d582-4718-93be-a7c08b51b8e6/IMG_3853.jpeg?format=1000w" loading="lazy" alt="Pastors Michael and Jordana Marzano"></div>
+  <div>
+    <p class="kicker">Meet our pastors</p>
+    <h2>Michael &amp; Jordana Marzano</h2>
+    <p>Pastors Michael and Jordana founded Church180. Pastor Michael has been in ministry for over 45 years, pioneering a church in Syracuse, NY, before moving to St. Petersburg in 2000 to pioneer again.</p>
+    <div class="quote">“Our desire is to have a place where God’s people can come to be refreshed, strengthened, and encouraged. You are always welcome at Church180!”<small>Michael &amp; Jordana</small></div>
+  </div>
+</div></section>
+
+<section class="band beliefs"><div class="wrap">
+  <p class="kicker">What we believe</p>
+  <h2>Simple, solid, centered on Jesus</h2>
+  <div class="bl">
+    <div><h3>God</h3><p>One God, eternally expressed in three persons: Father, Son and Holy Spirit, creator of all that exists.</p></div>
+    <div><h3>Salvation</h3><p>A person is saved by faith in Jesus Christ alone, not by their own works.</p></div>
+    <div><h3>The Bible</h3><p>The only inspired, unfailing and complete written Word of God.</p></div>
+    <div><h3>Water baptism</h3><p>A symbol of the cleansing power of Christ’s blood and a testimony of faith.</p></div>
+  </div>
+  <p class="lead" style="color:#fff;opacity:.92;margin-top:24px">We’re a non-denominational, Spirit-filled church. We believe the baptism in the Holy Spirit, with speaking in tongues, and all the gifts of the Spirit are for every believer today.</p>
+  <p style="margin-top:24px"><a href="https://www.flchurch180.com/about#our-beliefs">Read our full beliefs</a></p>
+</div></section>
+
+
+
+<section class="band plan" id="plan"><div class="wrap planbox" style="align-items:center">
+  <div>
+    <p class="kicker">Plan your visit</p>
+    <h2>We can’t wait to <span class="script">meet you</span></h2>
+    <p class="lead">Have a question first, or just want to chat? Say hello and Pastor Jordana will give you a call.</p>
+    <p style="margin-top:24px"><a class="btn btn-gold" href="#top">Say hello</a></p>
+  </div>
+  <ul class="perks">
+    <li><span class="ic g"><svg><use href="#i-hand"/></svg></span>A host to meet you at the door</li>
+    <li><span class="ic c"><svg><use href="#i-cup"/></svg></span>A free drink from the Oasis Cafe</li>
+    <li><span class="ic t"><svg><use href="#i-kid"/></svg></span>Kids pre-checked and ready</li>
+    <li><span class="ic g"><svg><use href="#i-phone"/></svg></span>Questions? Call (727) 415-7023</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/cfcbbe82-1688-47dd-9141-d5011394a915/Illustration102.png?format=1000w" alt="Church180°" loading="lazy">
+  <p>5000 42nd Ave N, St. Petersburg, FL 33709<br>(727) 415-7023 · info@flchurch180.com</p>
+  <p>Sundays 10 AM · Wednesdays 7 PM</p>
+</div></footer>
+
+<script>
+{const S='https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/';
+for(const i of document.querySelectorAll('img[data-i]'))i.src=S+i.dataset.i+'?format='+(i.dataset.w||'750')+'w';
+const v=document.getElementById('bgv'),SRC='https://video.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/2c188762-0dd3-4bd6-89ec-2f46e0860e0f/playlist.m3u8';
+const T=6;v.addEventListener('ended',()=>{v.currentTime=T;v.play().catch(()=>{})});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const nat=()=>{if(v.canPlayType('application/vnd.apple.mpegurl')){v.addEventListener('loadedmetadata',()=>{v.currentTime=T},{once:true});v.src=SRC;v.play().catch(()=>{})}};
+ const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';
+ sc.onload=()=>{if(window.Hls&&Hls.isSupported()){const h=new Hls({startPosition:T});h.loadSource(SRC);h.attachMedia(v);v.play().catch(()=>{})}else nat()};
+ sc.onerror=nat;document.head.appendChild(sc)}
+const row=document.getElementById('msgs'),step=()=>row.querySelector('.msg').offsetWidth+18;
+document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
+const W3F='';
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=id=>document.getElementById(id).value.trim(),SUBJ=()=>'New \u201cLet\u2019s chat\u201d request from '+v('fn'),ok=document.getElementById('ok'),b=f.querySelector('button');
+if(f.querySelector('[name=botcheck]').value)return;
+b.disabled=true;b.textContent='Sending\u2026';
+try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(v('em')?{replyto:v('em')}:{})}:{_subject:SUBJ(),_template:'table',...(v('em')?{_replyto:v('em')}:{})}),Name:v('fn'),Phone:v('ph'),Email:v('em')||'-',Message:v('about')||'-',Page:location.href})});
+const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
+[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+v('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block'}
+catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.textContent='Let\u2019s chat';
+const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+v('fn')+'\nPhone: '+v('ph')+'\nEmail: '+(v('em')||'-')+'\n\n'+(v('about')||'')+'\n\nThank you!';
+const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+v('fn'))+'&body='+encodeURIComponent(body);
+ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';location.href=m}});}
+</script>
+</body>
+</html>

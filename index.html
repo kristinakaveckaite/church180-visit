@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WDVXR56T5P"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WDVXR56T5P');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan a visit | Church180° | St. Petersburg, FL</title>
@@ -384,17 +386,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const row=document.getElementById('msgs'),step=()=>row.querySelector('.msg').offsetWidth+18;
 document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
 document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
-const W3F='';
+const W3F='e682302b-13c0-4471-a3e9-c92f85b5f7ca';
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=id=>document.getElementById(id).value.trim(),SUBJ=()=>'New \u201cLet\u2019s chat\u201d request from '+v('fn'),ok=document.getElementById('ok'),b=f.querySelector('button');
 if(f.querySelector('[name=botcheck]').value)return;
 b.disabled=true;b.textContent='Sending\u2026';
 try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(v('em')?{replyto:v('em')}:{})}:{_subject:SUBJ(),_template:'table',...(v('em')?{_replyto:v('em')}:{})}),Name:v('fn'),Phone:v('ph'),Email:v('em')||'-',Message:v('about')||'-',Page:location.href})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+v('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block'}
+[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+v('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'lets_chat'})}
 catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.textContent='Let\u2019s chat';
 const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+v('fn')+'\nPhone: '+v('ph')+'\nEmail: '+(v('em')||'-')+'\n\n'+(v('about')||'')+'\n\nThank you!';
 const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+v('fn'))+'&body='+encodeURIComponent(body);
-ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';location.href=m}});}
+ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'lets_chat',method:'email_app'});location.href=m}});}
 </script>
 </body>
 </html>

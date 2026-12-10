@@ -229,7 +229,7 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
 </section>
 
 <section class="band xmas-wrap"><div class="wrap xmas">
-  <span class="flame" aria-hidden="true"><svg><use href="#i-candle"/></svg></span>
+  <img class="xmas-flyer" src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/1796321658439-GN6VVGNE93ZSIUXOFTHV/Light+of+The+World+Candle+Light+Service-2.png?format=1000w" width="1000" height="562" alt="Jesus the Light of the World Candle Light Service, 4 PM December 24">
   <div>
     <p class="kicker">Christmas Eve · Thursday, December 24 · 4 to 5 PM</p>
     <h2>Jesus Is the Light: <span class="script">Candlelight</span> Service</h2>
@@ -397,6 +397,166 @@ catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.textC
 const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+v('fn')+'\nPhone: '+v('ph')+'\nEmail: '+(v('em')||'-')+'\n\n'+(v('about')||'')+'\n\nThank you!';
 const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+v('fn'))+'&body='+encodeURIComponent(body);
 ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'lets_chat',method:'email_app'});location.href=m}});}
+</script>
+
+<style>
+/* Christmas Eve candlelight invitation pop-up (cl-). Self-contained; does not change the rest of the page. */
+#cl-root{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(20,31,38,.58);overflow:hidden}
+#cl-root[hidden]{display:none!important}
+.cl-shell{position:relative;width:min(100%,440px);max-height:100%;display:flex;flex-direction:column;padding-top:30px}
+#cl-dialog{width:100%;max-height:calc(100dvh - 54px);max-height:calc(100svh - 54px);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(160deg,#fff6e3,#fde7d6);color:var(--ink);border-radius:28px;position:relative;box-shadow:0 24px 60px -16px rgba(30,60,80,.55);outline:none}
+#cl-flyer{display:block;width:100%;height:auto;aspect-ratio:1000/562;object-fit:cover;flex:none;background:#2a1233}
+#cl-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 20px 12px}
+#cl-close{position:absolute;top:0;right:-4px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);font:700 30px/1 Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);display:grid;place-items:center;padding:0 0 3px;z-index:2}
+#cl-close:hover{transform:translateY(-1px)}
+#cl-close:focus{outline:3px solid #ffd46b}
+#cl-dialog .kicker{font-size:16px;line-height:1.35;margin-bottom:6px}
+#cl-dialog .kicker .nw,#cl-dialog .kicker .cl-k1{white-space:nowrap}
+@media(max-width:345px){#cl-dialog .kicker .cl-k1{white-space:normal}}
+#cl-dialog h2{font-size:clamp(27px,7.4vw,32px);margin:0}
+#cl-dialog .cl-blurb{margin-top:8px;font-size:16px;line-height:1.45;color:var(--ink);opacity:.85}
+#cl-form{margin-top:10px;padding:12px 14px;gap:8px;border-radius:24px;box-shadow:0 10px 30px -18px rgba(30,60,80,.35)}
+#cl-form .two{grid-template-columns:1fr 1fr;gap:10px}
+#cl-form input{min-height:44px}
+#cl-form label{gap:4px}
+#cl-foot{flex:none;padding:4px 20px 10px;display:grid;gap:4px;justify-items:center}
+#cl-foot .btn{justify-content:center;width:100%}
+#cl-send[hidden],#cl-foot[hidden]{display:none!important}
+#cl-cal{font-size:15px;font-weight:600;color:var(--gold-d);text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
+#cl-ok{display:none;background:var(--gulf-l);color:var(--gulf);padding:14px 16px;border-radius:14px;font-weight:600;margin-top:14px}
+/* Christmas Eve section: flyer picture replaces the round candle icon */
+.xmas .xmas-flyer{flex:0 1 360px;width:100%;max-width:360px;height:auto;aspect-ratio:1000/562;border-radius:18px;box-shadow:0 16px 36px -18px rgba(60,20,70,.55)}
+@media(max-width:640px){.xmas .xmas-flyer{flex:none;max-width:none}}
+@keyframes cl-fade{from{opacity:0}to{opacity:1}}
+@keyframes cl-up{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#cl-root:not([hidden]){animation:cl-fade .28s ease}
+#cl-root:not([hidden]) #cl-dialog{animation:cl-up .34s ease}
+@media(max-height:700px){
+ #cl-body{padding:18px 18px 4px}
+ #cl-dialog .cl-blurb{margin-top:8px;font-size:15px}
+ #cl-form{margin-top:10px;padding:12px;gap:8px}
+ #cl-form input{min-height:44px}
+ #cl-foot{padding:8px 18px 10px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){#cl-root:not([hidden]),#cl-root:not([hidden]) #cl-dialog{animation:none}}
+</style>
+<div id="cl-root" hidden>
+  <div class="cl-shell">
+  <div id="cl-dialog" role="dialog" aria-modal="true" aria-labelledby="cl-title" aria-describedby="cl-blurb" tabindex="-1">
+    <img class="cl-flyer" id="cl-flyer" src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/1796321658439-GN6VVGNE93ZSIUXOFTHV/Light+of+The+World+Candle+Light+Service-2.png?format=1000w" width="1000" height="562" alt="Jesus the Light of the World Candle Light Service, 4 PM December 24">
+    <div id="cl-body">
+      <p class="kicker"><span class="cl-k1">Christmas Eve · Thursday, December 24</span> · <span class="nw">4 to 5 PM</span></p>
+      <h2 id="cl-title">Jesus Is the Light: <span class="script">Candlelight</span> Service</h2>
+      <p class="cl-blurb" id="cl-blurb">A warm, one-hour service with carols, a short message of hope, and a candlelight moment together. Bring the kids, and come as you are.</p>
+      <form id="cl-form" aria-label="Candlelight service sign-up">
+        <div class="two">
+          <label>First name<input required id="cl-fn" name="cl-fn" autocomplete="given-name"></label>
+          <label>Phone<input type="tel" required id="cl-ph" name="cl-ph" autocomplete="tel"></label>
+        </div>
+        <label><span>Email <i>(optional)</i></span><input type="email" id="cl-em" name="cl-em" autocomplete="email"></label>
+        <label><span>How many are coming? <i>(optional)</i></span><input type="number" id="cl-num" name="cl-num" min="1" max="99" value="1" inputmode="numeric"></label>
+        <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      </form>
+      <p class="ok" id="cl-ok" role="status"></p>
+    </div>
+    <div id="cl-foot">
+      <button class="btn btn-gold" type="submit" form="cl-form" id="cl-send">Save my seat</button>
+      <a id="cl-cal" href="https://www.flchurch180.com/events/jesus-is-the-light-candle-light-service" target="_blank" rel="noopener">Add to calendar</a>
+    </div>
+  </div>
+  <button type="button" id="cl-close" aria-label="Close">&times;</button>
+  </div>
+</div>
+<script>
+(function(){
+  const W3F='e682302b-13c0-4471-a3e9-c92f85b5f7ca';
+  const KEY='cl-popup-shown';
+  const root=document.getElementById('cl-root');
+  const dialog=document.getElementById('cl-dialog');
+  const form=document.getElementById('cl-form');
+  const ok=document.getElementById('cl-ok');
+  const closeBtn=document.getElementById('cl-close');
+  if(!root||!dialog||!form)return;
+  if(new Date()>=new Date(2026,11,25))return;
+  let lastFocus=null;
+  const get=id=>document.getElementById(id).value.trim();
+  function seen(){try{return sessionStorage.getItem(KEY)}catch(e){return null}}
+  function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
+  function focusables(){
+    return [...document.querySelector('.cl-shell').querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]):not([aria-hidden=true]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null||el===closeBtn);
+  }
+  function open(){
+    if(seen())return;
+    mark();
+    lastFocus=document.activeElement;
+    root.hidden=false;
+    document.body.dataset.clPrevOverflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    dialog.focus({preventScroll:true});
+    if(typeof gtag==='function')gtag('event','popup_view',{popup:'candlelight'});
+  }
+  function close(){
+    root.hidden=true;
+    document.body.style.overflow=document.body.dataset.clPrevOverflow||'';
+    if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+  }
+  if(!seen())setTimeout(open,1500);
+  closeBtn.addEventListener('click',close);
+  root.addEventListener('click',e=>{if(e.target===root)close()});
+  document.addEventListener('keydown',e=>{
+    if(root.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(e.key!=='Tab')return;
+    const list=focusables();
+    if(!list.length)return;
+    const first=list[0],last=list[list.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(form.querySelector('[name=botcheck]').value)return;
+    const name=get('cl-fn'),phone=get('cl-ph'),email=get('cl-em'),coming=get('cl-num')||'1';
+    const subject='Let\u2019s chat: '+name+' (Candlelight RSVP)';
+    const b=document.getElementById('cl-send');
+    b.disabled=true;b.textContent='Sending\u2026';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({
+          access_key:W3F,
+          subject:subject,
+          from_name:'Church180 visit page',
+          ...(email?{replyto:email}:{}),
+          Name:name,
+          Phone:phone,
+          Email:email||'-',
+          Coming:coming,
+          Message:'Candlelight service RSVP',
+          Page:location.href
+        })
+      });
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
+      form.style.display='none';b.hidden=true;
+      ok.textContent='Thank you, '+name+'! We saved your seat. See you Christmas Eve at 4 PM.';
+      ok.style.display='block';
+      if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'candlelight_rsvp',form:'candlelight_popup'});
+    }catch(err){
+      console.warn('Form error:',err&&err.message);
+      b.disabled=false;b.textContent='Save my seat';
+      const body='Hi Pastor Jordana,\n\nI would like to save a seat at the Christmas Eve candlelight service.\n\nName: '+name+'\nPhone: '+phone+'\nEmail: '+(email||'-')+'\nComing: '+coming+'\n\nCandlelight service RSVP\n\nThank you!';
+      const m='mailto:info@flchurch180.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      form.style.display='none';
+      ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';
+      ok.style.display='block';
+      if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'candlelight_rsvp',form:'candlelight_popup',method:'email_app'});
+      location.href=m;
+    }
+  });
+})();
 </script>
 </body>
 </html>

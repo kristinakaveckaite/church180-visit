@@ -204,7 +204,7 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
 
 <header class="hero" id="top">
   <img data-i="1f6c7bfb-2339-46aa-bf8c-57d25bb4a3cb/12E1D792-B5F9-421C-8157-B94ED3E8FBB6.jpeg" data-w="1500" alt="Church180 members together by the lake">
-  <video id="bgv" muted playsinline autoplay aria-hidden="true"></video>
+  <video id="bgv" src="media/candidate_D_2026-12-06_smile.mp4" poster="media/candidate_D_2026-12-06_smile_poster.jpg" loop muted playsinline autoplay aria-hidden="true"></video>
   <div class="copy">
     <span class="hello">Non-denominational, Spirit-filled Christian church · St. Petersburg</span>
     <h1>Real change through <span class="script">Christ</span></h1>
@@ -378,13 +378,6 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
 <script>
 {const S='https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/';
 for(const i of document.querySelectorAll('img[data-i]'))i.src=S+i.dataset.i+'?format='+(i.dataset.w||'750')+'w';
-const v=document.getElementById('bgv'),SRC='https://video.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/2c188762-0dd3-4bd6-89ec-2f46e0860e0f/playlist.m3u8';
-const T=6;v.addEventListener('ended',()=>{v.currentTime=T;v.play().catch(()=>{})});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const nat=()=>{if(v.canPlayType('application/vnd.apple.mpegurl')){v.addEventListener('loadedmetadata',()=>{v.currentTime=T},{once:true});v.src=SRC;v.play().catch(()=>{})}};
- const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';
- sc.onload=()=>{if(window.Hls&&Hls.isSupported()){const h=new Hls({startPosition:T});h.loadSource(SRC);h.attachMedia(v);v.play().catch(()=>{})}else nat()};
- sc.onerror=nat;document.head.appendChild(sc)}
 const row=document.getElementById('msgs'),step=()=>row.querySelector('.msg').offsetWidth+18;
 document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
 document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});

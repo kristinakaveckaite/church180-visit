@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WDVXR56T5P"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WDVXR56T5P');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WDVXR56T5P');gtag('config','AW-18627448361');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan a visit | Church180° | St. Petersburg, FL</title>
@@ -134,6 +134,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #ffd46b;border-color:v
 label .opt{font-weight:400;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ok{display:none;background:var(--gulf-l);color:var(--gulf);padding:14px 18px;border-radius:14px;font-weight:600}
+.miss{display:none;background:#fdebe2;color:#9a3412;padding:12px 16px;border-radius:14px;font-weight:600;font-size:15px}
 .perks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .perks li{display:flex;gap:14px;align-items:center;font-size:18px}
 .perks .ic{width:44px;height:44px;border-radius:14px}
@@ -215,6 +216,7 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
     <p class="sub">You matter to us. Everyone’s journey is different, and I’d love to hear yours. Leave your number for a short, warm call. We can talk about faith, family or simply what Sundays look like here.</p>
     <div class="two"><label>First name<input required id="fn" autocomplete="given-name"></label><label>Phone<input type="tel" required id="ph" autocomplete="tel"></label></div>
     <label><span>Email <i>(optional)</i></span><input type="email" id="em" autocomplete="email"></label>
+    <p class="miss" id="miss" role="alert"></p>
     <label><span>Anything you’d like to share or ask? <i>(optional)</i></span><textarea id="about" rows="3"></textarea></label>
     <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button class="btn btn-gold" type="submit" style="justify-content:center">Let’s chat</button>
@@ -387,16 +389,60 @@ const row=document.getElementById('msgs'),step=()=>row.querySelector('.msg').off
 document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:'smooth'});
 document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
 const W3F='e682302b-13c0-4471-a3e9-c92f85b5f7ca';
-document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=id=>document.getElementById(id).value.trim(),SUBJ=()=>'New \u201cLet\u2019s chat\u201d request from '+v('fn'),ok=document.getElementById('ok'),b=f.querySelector('button');
+const ADS_SEND_TO='AW-18627448361/lfxUCLHoxModEKmcobJF';
+// Half of new visitors get variant B (a phone number or an email). ?v=a and ?v=b override and stick.
+// The Google Ads conversion fires only after Web3Forms accepts this form.
+const VARIANT_KEY='c180_form_variant';
+function readVariant(){
+  try{const s=localStorage.getItem(VARIANT_KEY);if(s==='A'||s==='B')return s}catch(e){}
+  const m=document.cookie.match(/(?:^|; )c180_form_variant=([AB])/);return m?m[1]:null;
+}
+function storeVariant(next){
+  try{localStorage.setItem(VARIANT_KEY,next)}catch(e){}
+  document.cookie=VARIANT_KEY+'='+next+';path=/;max-age=31536000;SameSite=Lax';
+}
+function assignVariant(){
+  const q=(new URLSearchParams(location.search).get('v')||'').toLowerCase();
+  if(q==='a'||q==='b'){const next=q.toUpperCase();storeVariant(next);return next}
+  const saved=readVariant();if(saved)return saved;
+  const next=Math.random()<0.5?'A':'B';storeVariant(next);return next;
+}
+const variant=assignVariant();
+const form=document.getElementById('f');
+const miss=document.getElementById('miss');
+form.dataset.variant=variant;
+if(variant==='B')document.getElementById('ph').required=false;
+if(typeof gtag==='function')gtag('event','form_view',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',variant:variant});
+function clearContactError(){
+  document.getElementById('ph').removeAttribute('aria-invalid');
+  document.getElementById('em').removeAttribute('aria-invalid');
+  if(miss)miss.style.display='none';
+}
+['ph','em'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',clearContactError);el.addEventListener('change',clearContactError)});
+form.addEventListener('submit',async e=>{
+e.preventDefault();
+const f=e.target,val=id=>document.getElementById(id).value.trim(),SUBJ=()=>'New \u201cLet\u2019s chat\u201d request from '+val('fn'),ok=document.getElementById('ok'),b=f.querySelector('button');
 if(f.querySelector('[name=botcheck]').value)return;
+if(variant==='B'&&!val('ph')&&!val('em')){
+  const msg='Please leave a phone number or an email so we can reach you.';
+  miss.textContent=msg;miss.style.display='block';
+  const ph=document.getElementById('ph'),em=document.getElementById('em');
+  ph.setAttribute('aria-invalid','true');em.setAttribute('aria-invalid','true');
+  ph.setAttribute('aria-describedby','miss');em.setAttribute('aria-describedby','miss');
+  ph.focus();
+  return;
+}
+if(miss)miss.style.display='none';
 b.disabled=true;b.textContent='Sending\u2026';
-try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(v('em')?{replyto:v('em')}:{})}:{_subject:SUBJ(),_template:'table',...(v('em')?{_replyto:v('em')}:{})}),Name:v('fn'),Phone:v('ph'),Email:v('em')||'-',Message:v('about')||'-',Page:location.href})});
+try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(val('em')?{replyto:val('em')}:{})}:{_subject:SUBJ(),_template:'table',...(val('em')?{_replyto:val('em')}:{})}),Name:val('fn'),Phone:val('ph')||'-',Email:val('em')||'-',Message:val('about')||'-','Form version':variant,Page:location.href})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+v('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'lets_chat'})}
+[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+val('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block';
+if(typeof gtag==='function'){gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',variant:variant});gtag('event','conversion',{send_to:ADS_SEND_TO,variant:variant})}}
 catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.textContent='Let\u2019s chat';
-const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+v('fn')+'\nPhone: '+v('ph')+'\nEmail: '+(v('em')||'-')+'\n\n'+(v('about')||'')+'\n\nThank you!';
-const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+v('fn'))+'&body='+encodeURIComponent(body);
-ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'lets_chat',method:'email_app'});location.href=m}});}
+const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+val('fn')+'\nPhone: '+(val('ph')||'-')+'\nEmail: '+(val('em')||'-')+'\n\n'+(val('about')||'')+'\n\nForm version: '+variant+'\n\nThank you!';
+const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+val('fn'))+'&body='+encodeURIComponent(body);
+ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',method:'email_app',variant:variant});location.href=m}});
+}
 </script>
 
 <style>
@@ -493,7 +539,7 @@ ok.innerHTML='We\u2019ve opened your email app with your details, just press sen
     document.body.dataset.clPrevOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';
     dialog.focus({preventScroll:true});
-    if(typeof gtag==='function')gtag('event','popup_view',{popup:'candlelight'});
+    if(typeof gtag==='function')gtag('event','popup_view',{send_to:'G-WDVXR56T5P',popup:'candlelight'});
   }
   function close(){
     root.hidden=true;
@@ -543,7 +589,7 @@ ok.innerHTML='We\u2019ve opened your email app with your details, just press sen
       form.style.display='none';b.hidden=true;
       ok.textContent='Thank you, '+name+'! We saved your seat. See you Christmas Eve at 4 PM.';
       ok.style.display='block';
-      if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'candlelight_rsvp',form:'candlelight_popup'});
+      if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'candlelight_rsvp',form:'candlelight_popup'});
     }catch(err){
       console.warn('Form error:',err&&err.message);
       b.disabled=false;b.textContent='Save my seat';
@@ -552,7 +598,7 @@ ok.innerHTML='We\u2019ve opened your email app with your details, just press sen
       form.style.display='none';
       ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';
       ok.style.display='block';
-      if(typeof gtag==='function')gtag('event','generate_lead',{form_name:'candlelight_rsvp',form:'candlelight_popup',method:'email_app'});
+      if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'candlelight_rsvp',form:'candlelight_popup',method:'email_app'});
       location.href=m;
     }
   });

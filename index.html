@@ -10,6 +10,26 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "100suseac9h");
 </script>
+<link rel="canonical" href="https://visit.flchurch180.com/">
+<script>
+// A/B test assignment runs before the page is drawn, so neither version flashes first.
+// ?v=a or ?v=b forces that version and is remembered. Otherwise a returning visitor keeps the
+// version saved in this browser; a new visitor is assigned 50/50 at random.
+(function(){
+  var K='c180_ab_visit_v1',v=null;
+  var q=(new URLSearchParams(location.search).get('v')||'').toLowerCase();
+  if(q==='a'||q==='b')v=q.toUpperCase();
+  if(!v){try{var s=localStorage.getItem(K);if(s==='A'||s==='B')v=s}catch(e){}}
+  if(!v){var m=document.cookie.match(/(?:^|; )c180_ab_visit_v1=([AB])/);if(m)v=m[1]}
+  if(!v)v=Math.random()<0.5?'A':'B';
+  try{localStorage.setItem(K,v)}catch(e){}
+  document.cookie=K+'='+v+';path=/;max-age=31536000;SameSite=Lax';
+  window.__c180Variant=v;
+  document.documentElement.setAttribute('data-ab',v);
+  window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+  try{window.clarity('set','variant',v);window.clarity('set','ab_test','visit_vs_call_2026_12')}catch(e){}
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan a visit | Church180° | St. Petersburg, FL</title>
@@ -142,6 +162,30 @@ label .opt{font-weight:400;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ok{display:none;background:var(--gulf-l);color:var(--gulf);padding:14px 18px;border-radius:14px;font-weight:600}
 .miss{display:none;background:#fdebe2;color:#9a3412;padding:12px 16px;border-radius:14px;font-weight:600;font-size:15px}
+/* A/B test: variant-only blocks */
+[data-only]{display:none!important}
+html[data-ab="A"] [data-only="A"],html[data-ab="B"] [data-only="B"]{display:revert!important}
+html[data-ab="A"] form [data-only="A"],html[data-ab="B"] form [data-only="B"]{display:grid!important}
+html[data-ab="A"] form p[data-only="A"],html[data-ab="B"] form p[data-only="B"]{display:block!important}
+html[data-ab="A"] form ul[data-only="A"]{display:grid!important}
+html[data-ab="A"] .hero .copy p[data-only="A"],html[data-ab="B"] .hero .copy p[data-only="B"]{display:block!important}
+/* Before assignment (or without JavaScript) no variant-only block is shown, so neither version is favored. */
+.choices{border:0;margin:0;padding:0;display:grid;gap:6px}
+.choices legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.choices .opts{display:flex;flex-wrap:wrap;gap:8px}
+.choices .opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #dde2e6;border-radius:14px;cursor:pointer;font-weight:500}
+.choices .opts input{min-height:0;width:18px;height:18px;margin:0;accent-color:var(--gold-d)}
+.choices .opts label:has(input:checked){border-color:var(--gold);background:var(--gold-l)}
+html[data-ab="B"] form label.check[data-only="B"]{display:flex!important}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.check input{min-height:0;width:20px;height:20px;margin:0;accent-color:var(--gold-d)}
+.vperks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px;color:var(--ink)}
+.vperks li{display:flex;gap:8px;align-items:center}
+.vperks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.nopressure{font-weight:600;color:var(--gulf)!important;font-size:15px}
+.dir-row{display:flex;justify-content:center}
+.dir-row .btn{min-height:44px;font-size:16px}
+.times .dir-link{display:inline-flex;margin-top:6px;font-weight:600;color:var(--gulf)}
 .perks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .perks li{display:flex;gap:14px;align-items:center;font-size:18px}
 .perks .ic{width:44px;height:44px;border-radius:14px}
@@ -211,25 +255,34 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
   <div class="copy">
     <span class="hello">Non-denominational, Spirit-filled Christian church · St. Petersburg</span>
     <h1>Real change through <span class="script">Christ</span></h1>
-    <p>A church family where you can get refreshed, equipped and strengthened by God’s love, God’s Word and His Spirit. Come as you are. We’ve saved you a seat.</p>
+    <p data-only="A">Planning your first visit? A host from our team will meet you at the door, your family gets a free drink at the Oasis Cafe, and your kids are pre-checked. Come as you are. We’ve saved you a seat.</p>
+    <p data-only="B">A church family where you can get refreshed, equipped and strengthened by God’s love, God’s Word and His Spirit. Come as you are. We’ve saved you a seat.</p>
     <div class="row"><a class="btn btn-white" href="https://www.youtube.com/channel/UCHwKNIV3OUMbszbzuDvOnpA/videos" target="_blank" rel="noopener">Watch a message</a><a class="btn btn-white" href="#expect" style="background:rgba(255,255,255,.18);color:#fff">What to expect</a></div>
   </div>
   <form id="f" aria-label="Get to know us">
-    <div class="who"><img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/a1d59c3c-d582-4718-93be-a7c08b51b8e6/IMG_3853.jpeg?format=1000w" alt="Pastor Jordana"><h3>Hi, I’m <span class="script">Jordana</span><small>Pastor at Church180</small></h3></div>
-    <p class="sub">You matter to us. Everyone’s journey is different, and I’d love to hear yours. Leave your number for a short, warm call. We can talk about faith, family or simply what Sundays look like here.</p>
-    <div class="two"><label>First name<input required id="fn" autocomplete="given-name"></label><label>Phone<input type="tel" required id="ph" autocomplete="tel"></label></div>
-    <label><span>Email <i>(optional)</i></span><input type="email" id="em" autocomplete="email"></label>
+    <div class="who"><img src="https://images.squarespace-cdn.com/content/v1/69a8ac82e53ccd567848bdb4/a1d59c3c-d582-4718-93be-a7c08b51b8e6/IMG_3853.jpeg?format=1000w" alt="Pastor Jordana"><h3 data-only="A">Plan your <span class="script">visit</span><small>We’ll be ready for you</small></h3><h3 data-only="B">Hi, I’m <span class="script">Jordana</span><small>Pastor at Church180</small></h3></div>
+    <p class="sub" data-only="A">Tell us you’re coming and we’ll make your first Sunday or Wednesday easy.</p>
+    <ul class="vperks" data-only="A"><li>A host meets you at the door</li><li>A free drink from the Oasis Cafe</li><li>Your kids pre-checked and ready</li></ul>
+    <p class="sub" data-only="B">You matter to us. Everyone’s journey is different, and I’d love to hear yours. Leave your number for a short, warm call. We can talk about faith, family or simply what Sundays look like here.</p>
+    <p class="nopressure" data-only="B">No pressure, just a 10-minute chat.</p>
+    <div class="two"><label>First name<input required id="fn" autocomplete="given-name"></label><label>Phone<input type="tel" id="ph" autocomplete="tel"></label></div>
+    <label><span>Email <i>(phone or email, whichever you prefer)</i></span><input type="email" id="em" autocomplete="email"></label>
     <p class="miss" id="miss" role="alert"></p>
-    <label><span>Anything you’d like to share or ask? <i>(optional)</i></span><textarea id="about" rows="3"></textarea></label>
+    <fieldset class="choices" data-only="A"><legend>Which service would you like to visit?</legend><div class="opts"><label><input type="radio" name="service" value="Sunday 10 AM">Sunday 10 AM</label><label><input type="radio" name="service" value="Wednesday 7 PM">Wednesday 7 PM</label></div></fieldset>
+    <label data-only="A"><span>How many kids are coming? <i>(optional)</i></span><input type="number" id="kids" min="0" max="20" inputmode="numeric" placeholder="0"></label>
+    <fieldset class="choices" data-only="B"><legend>Best time to call <i class="opt">(optional)</i></legend><div class="opts"><label><input type="radio" name="best_time" value="Morning">Morning</label><label><input type="radio" name="best_time" value="Afternoon">Afternoon</label><label><input type="radio" name="best_time" value="Evening">Evening</label></div></fieldset>
+    <label class="check" data-only="B"><input type="checkbox" id="textme">Text me instead</label>
+    <label><span>Anything you’d like to share or ask? <i>(optional)</i></span><textarea id="about" rows="2"></textarea></label>
     <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button class="btn btn-gold" type="submit" style="justify-content:center">Let’s chat</button>
+    <button class="btn btn-gold" type="submit" id="send" style="justify-content:center"><span data-only="A">Plan my visit</span><span data-only="B">Request a call from Pastor Jordana</span></button>
+    <p class="dir-row"><a class="btn btn-line" id="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=5000+42nd+Ave+N%2C+St.+Petersburg%2C+FL+33709" target="_blank" rel="noopener">Get directions</a></p>
     <p class="ok" id="ok" role="status"></p>
   </form>
 </header>
 
 <section class="times">
   <div><span class="ic g"><svg><use href="#i-clock"/></svg></span><p><b>Sundays at 10 AM</b><span>Wednesdays at 7 PM, Bible study</span></p></div>
-  <div><span class="ic t"><svg><use href="#i-pin"/></svg></span><p><b>5000 42nd Ave N</b><span>St. Petersburg, FL 33709</span></p></div>
+  <div><span class="ic t"><svg><use href="#i-pin"/></svg></span><p><b>5000 42nd Ave N</b><span>St. Petersburg, FL 33709</span><a class="dir-link" data-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=5000+42nd+Ave+N%2C+St.+Petersburg%2C+FL+33709" target="_blank" rel="noopener">Get directions</a></p></div>
   <div><span class="ic c"><svg><use href="#i-hand"/></svg></span><p><b>A family to belong to</b><span>Warm friendships with people who share your faith</span></p></div>
 </section>
 
@@ -376,58 +429,62 @@ document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:
 document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
 const W3F='e682302b-13c0-4471-a3e9-c92f85b5f7ca';
 const ADS_SEND_TO='AW-18627448361/lfxUCLHoxModEKmcobJF';
-// Half of new visitors get variant B (a phone number or an email). ?v=a and ?v=b override and stick.
+// A/B test: A = "Plan your visit", B = "Get to know us / talk with Pastor Jordana".
+// ?v=a or ?v=b in the URL forces that version and is remembered. Otherwise a returning visitor
+// keeps the version saved in this browser; a new visitor is assigned 50/50 at random.
+// Uses its own storage key so the earlier phone/email form test does not affect assignment.
 // The Google Ads conversion fires only after Web3Forms accepts this form.
-const VARIANT_KEY='c180_form_variant';
-function readVariant(){
-  try{const s=localStorage.getItem(VARIANT_KEY);if(s==='A'||s==='B')return s}catch(e){}
-  const m=document.cookie.match(/(?:^|; )c180_form_variant=([AB])/);return m?m[1]:null;
-}
-function storeVariant(next){
-  try{localStorage.setItem(VARIANT_KEY,next)}catch(e){}
-  document.cookie=VARIANT_KEY+'='+next+';path=/;max-age=31536000;SameSite=Lax';
-}
-function assignVariant(){
-  const q=(new URLSearchParams(location.search).get('v')||'').toLowerCase();
-  if(q==='a'||q==='b'){const next=q.toUpperCase();storeVariant(next);return next}
-  const saved=readVariant();if(saved)return saved;
-  const next=Math.random()<0.5?'A':'B';storeVariant(next);return next;
-}
-const variant=assignVariant();
+// Variant was assigned in <head> (see above) so the right version is shown from the first paint.
+const variant=(window.__c180Variant==='A'||window.__c180Variant==='B')?window.__c180Variant:(document.documentElement.getAttribute('data-ab')==='A'?'A':'B');
+const variantName=variant==='A'?'plan_visit':'pastor_call';
+try{window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};window.clarity('set','variant',variant);window.clarity('set','ab_variant',variant);window.clarity('set','ab_test','visit_vs_call_2026_12')}catch(e){}
 const form=document.getElementById('f');
 const miss=document.getElementById('miss');
 form.dataset.variant=variant;
-if(variant==='B')document.getElementById('ph').required=false;
-if(typeof gtag==='function')gtag('event','form_view',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',variant:variant});
+form.setAttribute('aria-label',variant==='A'?'Plan your visit':'Get to know us');
+if(typeof gtag==='function'){
+  gtag('set','user_properties',{variant:variant});
+  gtag('set',{ab_variant:variant,variant:variant});
+  gtag('event','ab_variant_view',{send_to:'G-WDVXR56T5P',variant:variant,variant_name:variantName});
+  gtag('event','form_view',{send_to:'G-WDVXR56T5P',form_name:variantName,variant:variant});
+}
 function clearContactError(){
   document.getElementById('ph').removeAttribute('aria-invalid');
   document.getElementById('em').removeAttribute('aria-invalid');
   if(miss)miss.style.display='none';
 }
 ['ph','em'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',clearContactError);el.addEventListener('change',clearContactError)});
+document.querySelectorAll('a[href*="google.com/maps"]').forEach(a=>a.addEventListener('click',()=>{
+  if(typeof gtag==='function')gtag('event','directions_click',{send_to:'G-WDVXR56T5P',variant:variant,form_name:variantName});
+}));
 form.addEventListener('submit',async e=>{
 e.preventDefault();
-const f=e.target,val=id=>document.getElementById(id).value.trim(),SUBJ=()=>'New \u201cLet\u2019s chat\u201d request from '+val('fn'),ok=document.getElementById('ok'),b=f.querySelector('button');
+const f=e.target,el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value.trim():''),ok=document.getElementById('ok'),b=document.getElementById('send'),btnText=b.innerHTML;
+const checked=name=>{const c=f.querySelector('input[name='+name+']:checked');return c?c.value:''};
+const SUBJ=()=>(variant==='A'?'New visit plan from ':'New call request for Pastor Jordana from ')+val('fn')+' (version '+variant+')';
 if(f.querySelector('[name=botcheck]').value)return;
-if(variant==='B'&&!val('ph')&&!val('em')){
-  const msg='Please leave a phone number or an email so we can reach you.';
-  miss.textContent=msg;miss.style.display='block';
-  const ph=document.getElementById('ph'),em=document.getElementById('em');
+if(!val('ph')&&!val('em')){
+  miss.textContent='Please leave a phone number or an email so we can reach you.';miss.style.display='block';
+  const ph=el('ph'),em=el('em');
   ph.setAttribute('aria-invalid','true');em.setAttribute('aria-invalid','true');
   ph.setAttribute('aria-describedby','miss');em.setAttribute('aria-describedby','miss');
   ph.focus();
   return;
 }
 if(miss)miss.style.display='none';
+const details={'Form version':variant,'Request type':variant==='A'?'Plan a visit':'Call from Pastor Jordana'};
+if(variant==='A'){details['Service']=checked('service')||'-';details['Kids coming']=val('kids')||'0'}
+else{details['Best time to call']=checked('best_time')||'-';details['Prefers text']=el('textme').checked?'Yes':'No'}
 b.disabled=true;b.textContent='Sending\u2026';
-try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(val('em')?{replyto:val('em')}:{})}:{_subject:SUBJ(),_template:'table',...(val('em')?{_replyto:val('em')}:{})}),Name:val('fn'),Phone:val('ph')||'-',Email:val('em')||'-',Message:val('about')||'-','Form version':variant,Page:location.href})});
+try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(val('em')?{replyto:val('em')}:{})}:{_subject:SUBJ(),_template:'table',...(val('em')?{_replyto:val('em')}:{})}),Name:val('fn'),Phone:val('ph')||'-',Email:val('em')||'-',Message:val('about')||'-',...details,Page:location.href})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent='Thank you, '+val('fn')+'! I\u2019ll give you a call soon. Talk to you then!';ok.style.display='block';
-if(typeof gtag==='function'){gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',variant:variant});gtag('event','conversion',{send_to:ADS_SEND_TO,variant:variant})}}
-catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.textContent='Let\u2019s chat';
-const body='Hi Pastor Jordana,\n\nI would love a quick call to get to know Church180.\n\nName: '+val('fn')+'\nPhone: '+(val('ph')||'-')+'\nEmail: '+(val('em')||'-')+'\n\n'+(val('about')||'')+'\n\nForm version: '+variant+'\n\nThank you!';
-const m='mailto:info@flchurch180.com?subject='+encodeURIComponent('Let\u2019s chat: '+val('fn'))+'&body='+encodeURIComponent(body);
-ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:'lets_chat',method:'email_app',variant:variant});location.href=m}});
+[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent=variant==='A'?'Thank you, '+val('fn')+'! We\u2019ll be in touch before your visit. We can\u2019t wait to meet you!':'Thank you, '+val('fn')+'! Pastor Jordana will reach out soon. Talk to you then!';ok.style.display='block';
+if(typeof gtag==='function'){gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:variantName,variant:variant});gtag('event','conversion',{send_to:ADS_SEND_TO,variant:variant})}}
+catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.innerHTML=btnText;
+const lines=Object.entries(details).map(([k,v])=>k+': '+v).join('\n');
+const body='Hi Pastor Jordana,\n\n'+(variant==='A'?'I would like to plan a visit to Church180.':'I would love a quick call to get to know Church180.')+'\n\nName: '+val('fn')+'\nPhone: '+(val('ph')||'-')+'\nEmail: '+(val('em')||'-')+'\n'+lines+'\n\n'+(val('about')||'')+'\n\nThank you!';
+const m='mailto:info@flchurch180.com?subject='+encodeURIComponent(SUBJ())+'&body='+encodeURIComponent(body);
+ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:variantName,method:'email_app',variant:variant});location.href=m}});
 }
 </script>
 

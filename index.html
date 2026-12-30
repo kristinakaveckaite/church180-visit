@@ -231,6 +231,8 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
 @media(max-width:760px){.intro,.kids,.pastors,.watch,.planbox{grid-template-columns:1fr}.times{grid-template-columns:1fr;margin-top:-60px}.times div+div{border-left:0;border-top:1px solid #eef0f2}.stack{height:360px}.hero{padding-bottom:100px}}
 @media(max-width:520px){.places{grid-template-columns:1fr}.place{aspect-ratio:16/10}.cards,.bl{grid-template-columns:1fr}.mosaic{grid-auto-rows:150px}.two{grid-template-columns:1fr}nav img{height:42px}}
 @media(prefers-reduced-motion:reduce){.hero>img{animation:none}.hero>video{display:none}.btn{transition:none}}
+/* after a successful submit, hide the form fields */
+#f.sent>:not(.who):not(#ok){display:none!important}
 </style>
 </head>
 <body>
@@ -274,7 +276,7 @@ footer img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px
     <label><span>Email <i>(phone or email, whichever you prefer)</i></span><input type="email" id="em" autocomplete="email"></label>
     <p class="miss" id="miss" role="alert"></p>
     <fieldset class="choices" data-only="A"><legend>Which service would you like to visit?</legend><div class="opts"><label><input type="radio" name="service" value="Sunday 10 AM">Sunday 10 AM</label><label><input type="radio" name="service" value="Wednesday 7 PM">Wednesday 7 PM</label></div></fieldset>
-    <label data-only="A"><span>How many kids are coming? <i>(optional)</i></span><input type="number" id="kids" min="0" max="20" inputmode="numeric" placeholder="0"></label>
+    <label data-only="A"><span>How many kids are coming? <i>(optional)</i></span><input type="number" id="kidscount" min="0" max="20" inputmode="numeric" placeholder="0"></label>
     <fieldset class="choices" data-only="B"><legend>Best time to call <i class="opt">(optional)</i></legend><div class="opts"><label><input type="radio" name="best_time" value="Morning">Morning</label><label><input type="radio" name="best_time" value="Afternoon">Afternoon</label><label><input type="radio" name="best_time" value="Evening">Evening</label></div></fieldset>
     <label class="check" data-only="B"><input type="checkbox" id="textme">Text me instead</label>
     <label><span>Anything you’d like to share or ask? <i>(optional)</i></span><textarea id="about" rows="2"></textarea></label>
@@ -478,18 +480,18 @@ if(!val('ph')&&!val('em')){
 }
 if(miss)miss.style.display='none';
 const details={'Form version':variant,'Request type':variant==='A'?'Plan a visit':'Call from Pastor Jordana'};
-if(variant==='A'){details['Service']=checked('service')||'-';details['Kids coming']=val('kids')||'0'}
+if(variant==='A'){details['Service']=checked('service')||'-';details['Kids coming']=val('kidscount')||'0'}
 else{details['Best time to call']=checked('best_time')||'-';details['Prefers text']=el('textme').checked?'Yes':'No'}
 b.disabled=true;b.textContent='Sending\u2026';
 try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(val('em')?{replyto:val('em')}:{})}:{_subject:SUBJ(),_template:'table',...(val('em')?{_replyto:val('em')}:{})}),Name:val('fn'),Phone:val('ph')||'-',Email:val('em')||'-',Message:val('about')||'-',...details,Page:location.href})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
-[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent=variant==='A'?'Thank you, '+val('fn')+'! We\u2019ll be in touch before your visit. We can\u2019t wait to meet you!':'Thank you, '+val('fn')+'! Pastor Jordana will reach out soon. Talk to you then!';ok.style.display='block';
+f.classList.add('sent');[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent=variant==='A'?'Thank you, '+val('fn')+'! We\u2019ll be in touch before your visit. We can\u2019t wait to meet you!':'Thank you, '+val('fn')+'! Pastor Jordana will reach out soon. Talk to you then!';ok.style.display='block';
 if(typeof gtag==='function'){gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:variantName,variant:variant});gtag('event','conversion',{send_to:ADS_SEND_TO,variant:variant})}}
 catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.innerHTML=btnText;
 const lines=Object.entries(details).map(([k,v])=>k+': '+v).join('\n');
 const body='Hi Pastor Jordana,\n\n'+(variant==='A'?'I would like to plan a visit to Church180.':'I would love a quick call to get to know Church180.')+'\n\nName: '+val('fn')+'\nPhone: '+(val('ph')||'-')+'\nEmail: '+(val('em')||'-')+'\n'+lines+'\n\n'+(val('about')||'')+'\n\nThank you!';
 const m='mailto:info@flchurch180.com?subject='+encodeURIComponent(SUBJ())+'&body='+encodeURIComponent(body);
-ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:variantName,method:'email_app',variant:variant});location.href=m}});
+ok.innerHTML='We\u2019ve opened your email app with your details, just press send. If nothing opened, <a href="'+m+'">tap here</a> or call (727) 415-7023.';ok.style.display='block';if(typeof gtag==='function')gtag('event','form_fallback_email',{send_to:'G-WDVXR56T5P',form_name:variantName,method:'email_app',variant:variant});location.href=m}});
 }
 </script>
 

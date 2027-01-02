@@ -515,6 +515,8 @@ b.disabled=true;b.textContent='Sending\u2026';
 try{const K=W3F,r=await fetch(K?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/info@flchurch180.com',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...(K?{access_key:K,subject:SUBJ(),from_name:'Church180 visit page',...(val('em')?{replyto:val('em')}:{})}:{_subject:SUBJ(),_template:'table',...(val('em')?{_replyto:val('em')}:{})}),Name:val('fn'),Phone:val('ph')||'-',Email:val('em')||'-',Message:val('about')||'-',...details,Page:location.href})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||r.status);
 f.classList.add('sent');[...f.children].forEach(c=>{if(!c.classList.contains('who')&&c!==ok)c.style.display='none'});ok.textContent=variant==='A'?'Thank you, '+val('fn')+'! We\u2019ll be in touch before your visit. We can\u2019t wait to meet you!':'Thank you, '+val('fn')+'! Pastor Jordana will reach out soon. Talk to you then!';ok.style.display='block';
+// The form gets much shorter here, so bring the thank-you message back into view.
+ok.scrollIntoView({block:'center',behavior:'instant'});ok.tabIndex=-1;ok.style.outline='none';ok.focus({preventScroll:true});
 if(typeof gtag==='function'){gtag('event','generate_lead',{send_to:'G-WDVXR56T5P',form_name:variantName,variant:variant});gtag('event','conversion',{send_to:ADS_SEND_TO,variant:variant})}}
 catch(err){console.warn('Form error:',err&&err.message);b.disabled=false;b.innerHTML=btnText;
 const lines=Object.entries(details).map(([k,v])=>k+': '+v).join('\n');

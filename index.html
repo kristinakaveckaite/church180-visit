@@ -457,6 +457,7 @@ document.getElementById('prev').onclick=()=>row.scrollBy({left:-step(),behavior:
 document.getElementById('next').onclick=()=>row.scrollBy({left:step(),behavior:'smooth'});
 const W3F='e682302b-13c0-4471-a3e9-c92f85b5f7ca';
 const ADS_SEND_TO='AW-18627448361/lfxUCLHoxModEKmcobJF';
+const ADS_CALL_SEND_TO='AW-18627448361/459gCJCzt9odEKmcobJF';
 // A/B test: A = "Plan your visit", B = "Get to know us / talk with Pastor Jordana".
 // ?v=a or ?v=b in the URL forces that version and is remembered. Otherwise a returning visitor
 // keeps the version saved in this browser; a new visitor is assigned 50/50 at random.
@@ -485,6 +486,13 @@ function clearContactError(){
 document.querySelectorAll('a[href*="google.com/maps"]').forEach(a=>a.addEventListener('click',()=>{
   if(typeof gtag==='function')gtag('event','directions_click',{send_to:'G-WDVXR56T5P',variant:variant,form_name:variantName});
 }));
+// Taps on any phone number link: counted in Analytics and as "Visit page phone click" in Google Ads.
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="tel:"]');
+  if(!a||typeof gtag!=='function')return;
+  gtag('event','phone_click',{send_to:'G-WDVXR56T5P',variant:variant,form_name:variantName});
+  gtag('event','conversion',{send_to:ADS_CALL_SEND_TO,variant:variant});
+});
 form.addEventListener('submit',async e=>{
 e.preventDefault();
 const f=e.target,el=id=>document.getElementById(id),val=id=>(el(id)?el(id).value.trim():''),ok=document.getElementById('ok'),b=document.getElementById('send'),btnText=b.innerHTML;
